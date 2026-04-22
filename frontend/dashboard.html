@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkillShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar p-4">
+        <div class="flex items-center gap-3 px-2 mb-8 mt-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                S</div>
+            <span class="text-xl font-bold text-gray-800 tracking-tight">SkillShare</span>
+        </div>
+
+        <nav class="flex flex-col">
+            <a href="dashboard.html" class="sidebar-link active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="tasks.html" class="sidebar-link"><i class="fa-solid fa-list-check"></i> Browse Tasks</a>
+            <a href="create-task.html" class="sidebar-link"><i class="fa-regular fa-square-plus"></i> Create Task</a>
+            <a href="skills.html" class="sidebar-link"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</a>
+            <a href="credits.html" class="sidebar-link"><i class="fa-solid fa-coins"></i> Credits</a>
+            <a href="notifications.html" class="sidebar-link"><i class="fa-regular fa-bell"></i> Notifications</a>
+            <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile</a>
+
+            <div class="mt-8 border-t border-gray-100 pt-4">
+                <button onclick="logout()"
+                    class="sidebar-link w-full text-left text-red-500 hover:bg-red-50 hover:text-red-600">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Mobile Navigation (Bottom) -->
+    <nav class="mobile-nav">
+        <a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="tasks.html"><i class="fa-solid fa-list-check"></i> Tasks</a>
+        <a href="create-task.html"><i class="fa-solid fa-plus-circle text-indigo-600 text-3xl mb-1"></i> Post</a>
+        <a href="skills.html"><i class="fa-solid fa-wrench"></i> Skills</a>
+        <a href="profile.html"><i class="fa-regular fa-user"></i> Profile</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Welcome, <span id="user-name"
+                    class="text-indigo-600">User</span>! 👋</h1>
+            <p class="text-gray-500 mt-1">Here's your neighborhood activity overview.</p>
+        </header>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-list-check"></i></div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Tasks Posted</h3>
+                    <p class="text-2xl font-bold text-gray-900" id="tasks-posted">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4">
+                <div
+                    class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-check-double"></i></div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Tasks Completed</h3>
+                    <p class="text-2xl font-bold text-gray-900" id="tasks-completed">0</p>
+                </div>
+            </div>
+
+            <div class="bg-indigo-600 rounded-2xl p-6 shadow-md shadow-indigo-200 flex items-center gap-4 text-white">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-xl"><i
+                        class="fa-solid fa-coins"></i></div>
+                <div>
+                    <h3 class="text-sm font-medium text-indigo-100">Credit Balance</h3>
+                    <p class="text-2xl font-bold" id="user-credits">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Open Tasks Nearby -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">Open Tasks Nearby</h2>
+                    <a href="tasks.html" class="text-sm text-indigo-600 font-medium hover:underline">View All</a>
+                </div>
+                <div id="open-tasks" class="space-y-4">
+                    <p class="text-gray-500 py-4 text-center">Loading open tasks...</p>
+                </div>
+            </div>
+
+            <!-- Your Recent Output -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">Your Recent Activity</h2>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-2" id="recent-tasks">
+                    <p class="text-gray-500 text-center py-4">Loading your recent tasks...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

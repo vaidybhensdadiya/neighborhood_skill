@@ -1,0 +1,55 @@
+# 🔥 Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 🔥 Virtual environment
+venv/
+env/
+ENV/
+
+# 🔥 Django stuff
+*.log
+db.sqlite3
+*.sqlite3
+
+# 🔥 Migrations (optional: keep if you want)
+# If you want to keep migrations, comment this out
+*/migrations/*
+!*/migrations/__init__.py
+
+# 🔥 Static files (collected)
+staticfiles/
+
+# 🔥 Media files (user uploads)
+media/
+
+# 🔥 Environment variables
+.env
+.env.*
+
+# 🔥 VS Code / IDE
+.vscode/
+.idea/
+
+# 🔥 OS files
+.DS_Store
+Thumbs.db
+
+# 🔥 Python build files
+build/
+dist/
+*.egg-info/
+
+# 🔥 Coverage / testing
+.coverage
+htmlcov/
+
+# 🔥 Pytest cache
+.pytest_cache/
+
+# 🔥 mypy
+.mypy_cache/
+
+# 🔥 Secrets (VERY IMPORTANT)
+config.py

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SkillShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar p-4">
+        <div class="flex items-center gap-3 px-2 mb-8 mt-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                S</div>
+            <span class="text-xl font-bold text-gray-800 tracking-tight">SkillShare</span>
+        </div>
+
+        <nav class="flex flex-col">
+            <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="tasks.html" class="sidebar-link"><i class="fa-solid fa-list-check"></i> Browse Tasks</a>
+            <a href="create-task.html" class="sidebar-link"><i class="fa-regular fa-square-plus"></i> Create Task</a>
+            <a href="skills.html" class="sidebar-link"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</a>
+            <a href="credits.html" class="sidebar-link"><i class="fa-solid fa-coins"></i> Credits</a>
+            <a href="notifications.html" class="sidebar-link"><i class="fa-regular fa-bell"></i> Notifications</a>
+            <a href="profile.html" class="sidebar-link active"><i class="fa-regular fa-user"></i> Profile</a>
+
+            <div class="mt-8 border-t border-gray-100 pt-4">
+                <button onclick="logout()"
+                    class="sidebar-link w-full text-left text-red-500 hover:bg-red-50 hover:text-red-600">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Mobile Navigation (Bottom) -->
+    <nav class="mobile-nav">
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="tasks.html"><i class="fa-solid fa-list-check"></i> Tasks</a>
+        <a href="create-task.html"><i class="fa-solid fa-plus-circle text-indigo-600 text-3xl mb-1"></i> Post</a>
+        <a href="skills.html"><i class="fa-solid fa-wrench"></i> Skills</a>
+        <a href="profile.html" class="active"><i class="fa-regular fa-user"></i> Profile</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Your Profile</h1>
+            <p class="text-gray-500 mt-1">Manage your personal information and skills.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Profile Card -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div id="initials"
+                        class="w-32 h-32 rounded-full bg-indigo-100 text-indigo-600 text-4xl font-bold flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-md">
+                        U</div>
+                    <h2 id="display-name" class="text-2xl font-bold text-gray-800">User</h2>
+                    <p class="text-gray-500 mb-6 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-coins text-amber-500"></i>
+                        <span id="display-credits" class="font-semibold text-gray-700">0</span> credits
+                    </p>
+                    <div class="border-t border-slate-100 pt-6 text-left">
+                        <h3 class="font-semibold text-gray-800 mb-3 text-sm uppercase tracking-wider">Your Skills</h3>
+                        <div id="my-skills" class="flex flex-wrap gap-2">
+                            <span class="text-gray-500 text-sm italic">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Settings -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="font-bold text-gray-800 text-lg mb-6 pb-4 border-b border-slate-100">Profile Details</h3>
+                    <form id="profile-form">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="name" required
+                                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                                <input type="email" id="email" disabled
+                                    class="w-full px-4 py-3 border border-slate-200 bg-slate-50 text-slate-500 rounded-xl outline-none cursor-not-allowed">
+                                <p class="text-xs text-gray-400 mt-1">Email cannot be changed.</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
+                                <input type="tel" id="phone"
+                                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">City</label>
+                                <input type="text" id="city" required
+                                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Neighborhood /
+                                    Area</label>
+                                <input type="text" id="area"
+                                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Bio</label>
+                                <textarea id="bio" rows="4"
+                                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition"
+                                    placeholder="Tell your neighbors about yourself..."></textarea>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-4 border-t border-slate-100">
+                            <button type="submit"
+                                class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition shadow-md shadow-indigo-200">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

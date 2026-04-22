@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Details - SkillShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar p-4">
+        <div class="flex items-center gap-3 px-2 mb-8 mt-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                S</div>
+            <span class="text-xl font-bold text-gray-800 tracking-tight">SkillShare</span>
+        </div>
+
+        <nav class="flex flex-col">
+            <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="tasks.html" class="sidebar-link active"><i class="fa-solid fa-list-check"></i> Browse Tasks</a>
+            <a href="create-task.html" class="sidebar-link"><i class="fa-regular fa-square-plus"></i> Create Task</a>
+            <a href="skills.html" class="sidebar-link"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</a>
+            <a href="credits.html" class="sidebar-link"><i class="fa-solid fa-coins"></i> Credits</a>
+            <a href="notifications.html" class="sidebar-link"><i class="fa-regular fa-bell"></i> Notifications</a>
+            <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile</a>
+
+            <div class="mt-8 border-t border-gray-100 pt-4">
+                <button onclick="logout()"
+                    class="sidebar-link w-full text-left text-red-500 hover:bg-red-50 hover:text-red-600">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Mobile Navigation (Bottom) -->
+    <nav class="mobile-nav">
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="tasks.html" class="active"><i class="fa-solid fa-list-check"></i> Tasks</a>
+        <a href="create-task.html"><i class="fa-solid fa-plus-circle text-indigo-600 text-3xl mb-1"></i> Post</a>
+        <a href="skills.html"><i class="fa-solid fa-wrench"></i> Skills</a>
+        <a href="profile.html"><i class="fa-regular fa-user"></i> Profile</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="mb-4">
+            <a href="tasks.html"
+                class="text-indigo-600 text-sm font-medium hover:underline inline-flex items-center gap-1 mb-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Tasks
+            </a>
+            <h1 class="text-3xl font-bold text-gray-900">Task Details</h1>
+        </header>
+
+        <div id="task-container" class="max-w-4xl mx-auto">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center text-slate-500">
+                Loading task details...
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/task-detail.js"></script>
+</body>
+
+</html>

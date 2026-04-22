@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task - SkillShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar p-4">
+        <div class="flex items-center gap-3 px-2 mb-8 mt-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                S</div>
+            <span class="text-xl font-bold text-gray-800 tracking-tight">SkillShare</span>
+        </div>
+
+        <nav class="flex flex-col">
+            <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="tasks.html" class="sidebar-link"><i class="fa-solid fa-list-check"></i> Browse Tasks</a>
+            <a href="create-task.html" class="sidebar-link active"><i class="fa-regular fa-square-plus"></i> Create
+                Task</a>
+            <a href="skills.html" class="sidebar-link"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</a>
+            <a href="credits.html" class="sidebar-link"><i class="fa-solid fa-coins"></i> Credits</a>
+            <a href="notifications.html" class="sidebar-link"><i class="fa-regular fa-bell"></i> Notifications</a>
+            <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile</a>
+
+            <div class="mt-8 border-t border-gray-100 pt-4">
+                <button onclick="logout()"
+                    class="sidebar-link w-full text-left text-red-500 hover:bg-red-50 hover:text-red-600">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Mobile Navigation (Bottom) -->
+    <nav class="mobile-nav">
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="tasks.html"><i class="fa-solid fa-list-check"></i> Tasks</a>
+        <a href="create-task.html" class="active"><i class="fa-solid fa-plus-circle text-indigo-600 text-3xl mb-1"></i>
+            Post</a>
+        <a href="skills.html"><i class="fa-solid fa-wrench"></i> Skills</a>
+        <a href="profile.html"><i class="fa-regular fa-user"></i> Profile</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="flex justify-between items-center mb-8 gap-4 flex-wrap">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Create a Task</h1>
+                <p class="text-gray-500 mt-1">Need help? Post a task for your neighbors.</p>
+            </div>
+            <div
+                class="bg-indigo-50 border border-indigo-100 text-indigo-700 px-4 py-2 rounded-lg font-medium flex items-center gap-2">
+                <i class="fa-solid fa-coins text-indigo-500"></i>
+                Balance: <span id="credit-balance">0 Credits</span>
+            </div>
+        </header>
+
+        <div class="max-w-3xl">
+            <div id="error-msg"
+                class="hidden bg-red-50 text-red-600 text-sm p-4 rounded-xl mb-6 border border-red-100 font-medium">
+            </div>
+
+            <form id="create-task-form" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-8">
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Task Title</label>
+                    <input type="text" id="title" required
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition"
+                        placeholder="E.g., Need help fixing a leaky pipe">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                    <textarea id="description" required rows="4"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition"
+                        placeholder="Describe what you need help with in detail..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Skill Required</label>
+                        <select id="skill"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition bg-white text-gray-700">
+                            <option value="">Any Skill</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Credits Offered</label>
+                        <input type="number" id="credits" required min="1" value="10"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Location (Optional)</label>
+                        <input type="text" id="location"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition"
+                            placeholder="E.g., Northside Neighborhood">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Scheduled Time (Optional)</label>
+                        <input type="datetime-local" id="scheduled_time"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition text-gray-700">
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-100 flex justify-end gap-3 flex-wrap">
+                    <a href="dashboard.html"
+                        class="px-6 py-3 border border-slate-300 text-slate-700 rounded-xl font-medium hover:bg-slate-50 transition">Cancel</a>
+                    <button type="submit" id="submit-btn"
+                        class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition shadow-md shadow-indigo-200">
+                        Post Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/create-task.js"></script>
+</body>
+
+</html>
